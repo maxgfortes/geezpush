@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Geezbook Push</title>
+
+  <meta name="description" content="Receive your Geezbook notifications as push alerts.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+
+  <meta name="theme-color" content="#324c8f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Geezbook">
+  <meta name="application-name" content="Geezbook Push">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+
+  <link rel="apple-touch-startup-image" href="/assets/splash/splash-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/assets/splash/splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/assets/splash/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/assets/splash/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/assets/splash/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/assets/splash/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/assets/splash/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/assets/splash/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/assets/splash/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/assets/splash/splash-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/assets/splash/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="/assets/splash/splash-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+
+  <link rel="stylesheet" href="/src/css/base.css">
+  <link rel="stylesheet" href="/src/css/login.css">
+  <link rel="stylesheet" href="/src/css/main.css">
+</head>
+
+<body>
+
+  <noscript>
+    <div class="noscript-alert" role="alert">
+      JavaScript is turned off. Turn it on to use this app.
+    </div>
+  </noscript>
+
+  <div class="login-screen active" id="loginScreen">
+    <form class="login-box" id="loginForm" novalidate>
+      <div class="logo-area">
+        <img src="/assets/img/geezbook.png" alt="Geezbook" width="260" height="70">
+      </div>
+      <div class="login-form">
+        <input class="input-login" type="text" name="identifier" placeholder="Email or username" aria-label="Email or username"
+               data-i18n-placeholder="loginIdentifier" data-i18n-aria="loginIdentifier"
+               autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
+        <input class="input-login" type="password" name="password" placeholder="Password" aria-label="Password"
+               data-i18n-placeholder="password" data-i18n-aria="password"
+               autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
+      </div>
+      <div class="login-btn-area">
+        <button class="login-btn" id="loginBtn" type="submit" data-i18n="login">Log In</button>
+      </div>
+    </form>
+
+    <div class="bottom-login">
+      <button class="forget-password-btn" type="button" data-i18n="forgot">I forgot my password</button>
+      <div class="bottom-line-login">
+        <button class="language-area" type="button" data-open-language data-current-language>English</button>
+        <a class="help-link" href="https://geezbook.com/help" target="_blank" rel="noopener" data-i18n="help">Help</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-view" id="mainView" inert>
+
+    <section class="screen notifications-screen" id="notificationsScreen" aria-label="Notifications" data-i18n-aria="notifications">
+      <header class="navbar-top">
+        <div class="nav-left"></div>
+        <h1 class="header-title" data-i18n="notifications">Notifications</h1>
+        <div class="nav-right">
+          <button class="header-btn" id="openSettingsBtn" type="button" data-open="configScreen" aria-label="Settings" data-i18n-aria="settings">
+            <img src="/assets/img/settings.png" alt="" width="24" height="24">
+          </button>
+        </div>
+      </header>
+
+      <div class="navbar-bottom">
+        <div class="switch-pill" role="group" aria-label="Notifications" data-i18n-aria="notifications">
+          <button class="switch-btn active" type="button" data-filter="all" aria-pressed="true" data-i18n="all">All</button>
+          <button class="switch-btn" type="button" data-filter="new" aria-pressed="false" data-i18n="new">New</button>
+        </div>
+      </div>
+
+      <div class="scroll notifications-box" id="notificationsList">
+        <div class="notifications-group">
+          <div class="notification-separator" data-i18n="today">Today</div>
+          <article class="notification-item unread">
+            <div class="notification-pfp-area">
+              <img class="pfp" src="https://i.pinimg.com/736x/ca/01/d2/ca01d2fc0eef589ae2093423e8332825.jpg" alt="" width="50" height="50" loading="lazy" referrerpolicy="no-referrer">
+            </div>
+            <div class="notification-body">
+              <p class="notification-text"><span class="actor">Amber Pines</span><span data-i18n="liked"> liked your post.</span></p>
+              <span class="time" data-i18n="hoursAgo" data-n="5">5 hours ago</span>
+            </div>
+          </article>
+          <article class="notification-item unread">
+            <div class="notification-pfp-area">
+              <img class="pfp" src="https://i.pinimg.com/736x/69/d5/07/69d507a01821af5ce737c8f42e9ba226.jpg" alt="" width="50" height="50" loading="lazy" referrerpolicy="no-referrer">
+            </div>
+            <div class="notification-body">
+              <p class="notification-text"><span class="actor">Maximus Fortes</span><span data-i18n="commented"> commented on your photo.</span></p>
+              <span class="time" data-i18n="hoursAgo" data-n="7">7 hours ago</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="notifications-group">
+          <div class="notification-separator" data-i18n="earlier">Earlier</div>
+          <article class="notification-item">
+            <div class="notification-pfp-area">
+              <img class="pfp" src="https://i.pinimg.com/736x/ca/01/d2/ca01d2fc0eef589ae2093423e8332825.jpg" alt="" width="50" height="50" loading="lazy" referrerpolicy="no-referrer">
+            </div>
+            <div class="notification-body">
+              <p class="notification-text"><span class="actor">Amber Pines</span><span data-i18n="tagged"> tagged you in a photo.</span></p>
+              <span class="time" data-i18n="yesterday">Yesterday at 9:14 PM</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="empty-state" id="emptyState" data-i18n="empty" hidden>No new notifications.</p>
+      </div>
+    </section>
+
+    <section class="screen slide config-screen" id="configScreen" aria-label="Settings" data-i18n-aria="settings">
+      <header class="navbar-top">
+        <div class="nav-left">
+          <button class="header-btn back" id="closeSettingsBtn" type="button" data-back data-i18n="back">Back</button>
+        </div>
+        <h1 class="header-title" data-i18n="settings">Settings</h1>
+        <div class="nav-right"></div>
+      </header>
+
+      <div class="scroll config-box">
+        <div class="acc-card">
+          <div class="acc-pfp">
+            <img src="https://i.pinimg.com/736x/69/d5/07/69d507a01821af5ce737c8f42e9ba226.jpg" alt="" width="50" height="50" referrerpolicy="no-referrer">
+          </div>
+          <div class="acc-body">
+            <div class="acc-title" data-i18n="loggedIn">Logged in</div>
+            <div class="acc-name">Maximus Fortes</div>
+          </div>
+        </div>
+
+        <div class="config-separator" data-i18n="main">Main</div>
+        <label class="config-item">
+          <span class="config-icon"><img src="/assets/img/nt.png" alt="" width="30" height="30"></span>
+          <span class="config-name" data-i18n="push">Notifications Push</span>
+          <span class="switch">
+            <input type="checkbox" checked aria-label="Notifications Push" data-i18n-aria="push">
+            <span class="switch-track"></span>
+          </span>
+        </label>
+        <a class="config-item link" href="https://geezbook.com" target="_blank" rel="noopener">
+          <span class="config-icon"><img src="/assets/img/friends.png" alt="" width="30" height="30"></span>
+          <span class="config-name" data-i18n="openGeezbook">Open Geezbook</span>
+        </a>
+        <button class="config-item link" type="button" data-open-language>
+          <span class="config-lang-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#aab5c7" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/>
+              <path d="M2.5 12h19M4 7h16M4 17h16"/>
+            </svg>
+          </span>
+          <span class="config-name" data-i18n="language">Language</span>
+          <span class="config-value" data-current-language>English</span>
+        </button>
+
+        <div class="config-separator" data-i18n="more">More options</div>
+        <a class="config-item link" href="https://geezbook.com/support" target="_blank" rel="noopener">
+          <span class="config-icon"><img src="/assets/img/msgs.png" alt="" width="30" height="30"></span>
+          <span class="config-name" data-i18n="support">Support</span>
+        </a>
+        <button class="config-item link" type="button" data-open="aboutScreen">
+          <span class="config-icon"><img src="/assets/img/privacy.png" alt="" width="30" height="30"></span>
+          <span class="config-name" data-i18n="aboutApp">About this App</span>
+        </button>
+        <a class="config-item link" href="https://geezbook.com/about" target="_blank" rel="noopener">
+          <span class="config-icon"><img src="/assets/img/settings2.png" alt="" width="30" height="30"></span>
+          <span class="config-name" data-i18n="aboutGeezbook">About Geezbook</span>
+        </a>
+
+        <div class="config-separator" data-i18n="account">Account</div>
+        <button class="config-item" id="logoutBtn" type="button">
+          <span class="config-icon"><img src="/assets/img/turnoff.png" alt="" width="30" height="30"></span>
+          <span class="config-name red" data-i18n="logoff">Logoff</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen slide about-screen" id="aboutScreen" aria-label="About this App" data-i18n-aria="aboutApp">
+      <header class="navbar-top">
+        <div class="nav-left">
+          <button class="header-btn back" type="button" data-back data-i18n="settings">Settings</button>
+        </div>
+        <h1 class="header-title" data-i18n="about">About</h1>
+        <div class="nav-right"></div>
+      </header>
+
+      <div class="scroll config-box">
+        <div class="about-hero">
+          <img class="about-icon" src="/assets/geezpushLogoIconApp.png" alt="" width="80" height="80">
+          <h2 class="about-name">Geezbook Push</h2>
+          <p class="about-version"><span data-i18n="version">Version</span> 1.0.0</p>
+        </div>
+
+        <p class="about-text" data-i18n="aboutText">
+          Geezbook Push brings your Geezbook notifications to your iPhone.
+          See who liked, commented on or tagged you, even when Geezbook is closed.
+        </p>
+
+        <div class="config-separator" data-i18n="details">Details</div>
+        <div class="config-item static">
+          <span class="config-name" data-i18n="version">Version</span><span class="config-value">1.0.0</span>
+        </div>
+        <div class="config-item static">
+          <span class="config-name" data-i18n="build">Build</span><span class="config-value">1</span>
+        </div>
+        <div class="config-item static">
+          <span class="config-name" data-i18n="notifications">Notifications</span><span class="config-value">Push</span>
+        </div>
+
+        <p class="about-footer">© Geezbook</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="alert" id="logoutAlert" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle" aria-describedby="alertMsg" aria-hidden="true">
+    <div class="alert-overlay"></div>
+    <div class="alert-box">
+      <div class="alert-content">
+        <h2 class="alert-title" id="alertTitle" data-i18n="alertTitle">Log out?</h2>
+        <p class="alert-message" id="alertMsg" data-i18n="alertMsg">You will stop receiving push notifications on this device.</p>
+      </div>
+      <div class="alert-btns">
+        <button class="alert-btn" id="cancelLogoutBtn" type="button" data-i18n="no">No</button>
+        <button class="alert-btn primary" id="confirmLogoutBtn" type="button" data-i18n="yes">Yes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet" id="languageSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+    <div class="sheet-overlay" data-close-sheet></div>
+    <div class="sheet-box">
+      <h2 class="sheet-title" id="sheetTitle" data-i18n="language">Language</h2>
+      <div class="sheet-list" id="languageList" role="radiogroup"></div>
+      <button class="sheet-cancel" type="button" data-close-sheet data-i18n="cancel">Cancel</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/js/app.js"></script>
+</body>
+</html>
